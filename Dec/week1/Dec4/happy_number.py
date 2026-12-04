@@ -7,4 +7,4 @@ class Solution(object):
                 total+=d*d
                 n=n//10
             n=total
-        return n==1    
+        return n==1  

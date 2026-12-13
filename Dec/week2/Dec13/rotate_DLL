@@ -1,0 +1,25 @@
+class ListNode(object):
+     def __init__(self, val=0, next=None,prev=None):
+         self.val = val
+         self.next = next
+         self.prev=prev
+class Solution(object):
+    def rotateRight(self, head,k):
+        if head is None or head.next is None:
+            return head
+        cur=head
+        size=0
+        while cur is not None:
+            size+=1
+            tail=cur
+            cur=cur.next
+        n=k%size
+        for _ in range(n):
+            rot=tail
+            tail.prev.next=None
+            tail=tail.prev
+            rot.next=head
+            head.prev=rot
+            rot.prev=None
+            head=rot
+        return head
